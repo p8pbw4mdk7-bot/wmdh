@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#07111f"><title>Espace Entreprises — WORLD GO PRESS</title>
+  <link rel="stylesheet" href="business.css">
+</head>
+<body>
+<section id="authGate" class="auth-gate"><div class="auth-card"><a class="brand" href="index.html"><span class="brand-mark">W</span><span><b>WORLD GO PRESS</b><small>ESPACE ENTREPRISES</small></span></a><span class="eyebrow">ESPACE PROFESSIONNEL SÉCURISÉ</span><h1 id="authTitle">Connexion à votre espace</h1><p class="auth-intro">Connectez-vous ou créez votre compte professionnel WORLD GO PRESS.</p><form id="authForm"><label id="authNameWrap" hidden>Nom de l’entreprise<input id="authCompanyName" autocomplete="organization" placeholder="Nom de votre entreprise"></label><label>Adresse e-mail<input id="authEmail" type="email" autocomplete="email" required placeholder="vous@entreprise.com"></label><label>Mot de passe<input id="authPassword" type="password" autocomplete="current-password" minlength="8" required placeholder="8 caractères minimum"></label><button class="btn primary auth-submit" id="authSubmit">Se connecter</button></form><div class="auth-links"><button type="button" id="showSignup">Créer un compte</button><button type="button" id="showLogin" hidden>J’ai déjà un compte</button><button type="button" id="forgotPassword">Mot de passe oublié ?</button></div><p id="authMessage" class="auth-message" role="status"></p><small class="auth-security">Vos identifiants sont gérés par Supabase. Ne partagez jamais votre mot de passe.</small></div></section>
+<div class="shell" id="businessShell" hidden>
+  <aside class="sidebar" id="sidebar">
+    <a class="brand" href="index.html"><span class="brand-mark">W</span><span><b>WORLD GO PRESS</b><small>ESPACE ENTREPRISES</small></span></a>
+    <div class="workspace-label">ESPACE PROFESSIONNEL</div>
+    <nav class="side-nav" aria-label="Navigation professionnelle">
+      <button class="nav-item active" data-page="dashboard"><span>▦</span> Tableau de bord</button>
+      <button class="nav-item" data-page="company"><span>◈</span> Mon entreprise</button>
+      <button class="nav-item" data-page="locations"><span>⌖</span> Mes établissements</button>
+      <button class="nav-item" data-page="services"><span>◇</span> Mes services</button>
+      <button class="nav-item" data-page="promotions"><span>✦</span> Mes promotions</button>
+      <button class="nav-item" data-page="stats"><span>▤</span> Statistiques</button>
+      <button class="nav-item" data-page="fleet"><span>◉</span> Gestion de flotte</button>
+    </nav>
+    <div class="sidebar-bottom"><div class="help-card"><b>Besoin d'aide ?</b><p>L'espace professionnel WORLD GO PRESS évolue progressivement.</p><a href="mailto:contact@worldgopress.com">Nous contacter ↗</a></div><a class="back-link" href="index.html">← Retour au site</a></div>
+  </aside>
+  <main class="main-area">
+    <header class="topbar"><button class="mobile-menu" id="mobileMenu" aria-label="Ouvrir le menu">☰</button><div><span class="eyebrow">WORLD GO PRESS / PROFESSIONNEL</span><h1 id="pageTitle">Tableau de bord</h1></div><div class="top-actions"><span class="connection-pill"><i></i> Compte connecté</span><button class="btn secondary" id="logoutButton" type="button">Déconnexion</button><button class="avatar" id="profileShortcut" title="Mon entreprise">E</button></div></header>
+    <section class="content" id="content" aria-live="polite"></section>
+    <footer class="main-footer">WORLD GO PRESS · Espace Entreprises <span>Prototype local — données enregistrées dans ce navigateur</span></footer>
+  </main>
+</div>
+<div class="toast" id="toast" role="status"></div>
+<dialog id="locationDialog" class="modal"><form method="dialog" id="locationForm"><div class="modal-head"><div><span class="eyebrow">FICHE PUBLIQUE</span><h2 id="locationDialogTitle">Ajouter un établissement</h2></div><button class="icon-btn" value="cancel" aria-label="Fermer">✕</button></div><input type="hidden" id="locationId"><div class="form-grid"><label class="full">Nom de l'établissement<input id="locName" required maxlength="100" placeholder="Ex. Boutique principale"></label><label>Catégorie<select id="locCategory"><option>Commerce</option><option>Restaurant</option><option>Hôtel</option><option>Pharmacie</option><option>Santé</option><option>Éducation</option><option>Église / lieu de culte</option><option>Garage</option><option>Autre</option></select></label><label>Ville<input id="locCity" required placeholder="Douala"></label><label class="full">Adresse<input id="locAddress" placeholder="Quartier, rue, repère"></label><label>Téléphone<input id="locPhone" type="tel" placeholder="+237 …"></label><label>Latitude<input id="locLat" type="number" step="any" placeholder="4.0511"></label><label>Longitude<input id="locLon" type="number" step="any" placeholder="9.7679"></label><label>Horaires<input id="locHours" placeholder="Lun–Sam : 8h–18h"></label><label class="full">Description<textarea id="locDescription" rows="3" placeholder="Présentez cet établissement…"></textarea></label></div><div class="modal-actions"><button class="btn secondary" value="cancel">Annuler</button><button class="btn primary" id="saveLocation" value="default">Enregistrer</button></div></form></dialog>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase-config.js"></script>
+<script src="supabase-auth.js"></script>
+</body></html>
